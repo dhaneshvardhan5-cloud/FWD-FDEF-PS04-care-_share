@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CareShare</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+        body{background:#f5f7fa;color:#333;}
+        .header{background:linear-gradient(135deg,#2c3e50 0%,#4a6491 100%);color:white;padding:1rem;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+        .header-content{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 20px;}
+        .logo{display:flex;align-items:center;gap:10px;}
+        .logo h1{font-size:1.5rem;}
+        .logo span{color:#4CAF50;}
+        .logo::before{content:"🛡️";font-size:1.5rem;}
+        .logout-btn{background:#e74c3c;color:white;border:none;padding:8px 15px;border-radius:5px;cursor:pointer;}
+        .logout-btn::before{content:"🚪";margin-right:5px;}
+        .container{max-width:1200px;margin:2rem auto;padding:0 20px;}
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:30px;}
+        .stat-card{background:white;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.05);border-top:4px solid #4CAF50;position:relative;}
+        .stat-card::before{position:absolute;right:20px;top:20px;font-size:1.5rem;}
+        .stat-card:nth-child(1)::before{content:"👥";}
+        .stat-card:nth-child(2)::before{content:"📦";}
+        .stat-card:nth-child(3)::before{content:"📊";}
+        .stat-card:nth-child(4)::before{content:"⚠️";}
+        .stat-card h3{font-size:0.9rem;color:#666;margin-bottom:10px;}
+        .stat-value{font-size:2rem;font-weight:700;color:#2c3e50;}
+        .quick-actions{margin:30px 0;}
+        .section-title{font-size:1.3rem;color:#2c3e50;margin-bottom:20px;}
+        .section-title::before{content:"⚡";margin-right:10px;}
+        .action-buttons{display:flex;flex-wrap:wrap;gap:10px;}
+        .action-btn{background:#f8f9fa;border:1px solid #ddd;padding:12px 20px;border-radius:8px;cursor:pointer;transition:all 0.3s;}
+        .action-btn:hover{background:#4CAF50;color:white;transform:translateY(-2px);}
+        .action-btn::before{margin-right:8px;}
+        .btn-users::before{content:"👥";}
+        .btn-drives::before{content:"📋";}
+        .btn-reports::before{content:"📈";}
+        .btn-settings::before{content:"⚙️";}
+        table{width:100%;border-collapse:collapse;background:white;border-radius:10px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,0.05);margin-top:20px;}
+        th,td{padding:15px;text-align:left;border-bottom:1px solid #eee;}
+        th{background:#f8f9fa;font-weight:600;}
+        tr:hover{background:#f8fafc;}
+        .status{padding:5px 10px;border-radius:15px;font-size:0.8rem;font-weight:600;}
+        .status.active{background:#d4edda;color:#155724;}
+        .status.pending{background:#fff3cd;color:#856404;}
+        .status.inactive{background:#f8d7da;color:#721c24;}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>Admin <span>Dashboard</span></h1>
+            </div>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <div class="stat-value">1,247</div>
+                <p style="color:#666;font-size:0.9rem;">+12 this week</p>
+            </div>
+            <div class="stat-card">
+                <h3>Donations</h3>
+                <div class="stat-value">589</div>
+                <p style="color:#666;font-size:0.9rem;">24 pending</p>
+            </div>
+            <div class="stat-card">
+                <h3>Active Drives</h3>
+                <div class="stat-value">18</div>
+                <p style="color:#666;font-size:0.9rem;">3 emergency</p>
+            </div>
+            <div class="stat-card">
+                <h3>Urgent Issues</h3>
+                <div class="stat-value">7</div>
+                <p style="color:#666;font-size:0.9rem;">Need attention</p>
+            </div>
+        </div>
+        
+        <div class="quick-actions">
+            <h2 class="section-title">Quick Actions</h2>
+            <div class="action-buttons">
+                <button class="action-btn btn-users">Manage Users</button>
+                <button class="action-btn btn-drives">Create Drive</button>
+                <button class="action-btn btn-reports">View Reports</button>
+                <button class="action-btn btn-settings">Settings</button>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Recent Activity</h2>
+        <table>
+            <thead>
+                <tr><th>User</th><th>Action</th><th>Time</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>John Smith</td><td>Donated items</td><td>10:30 AM</td><td><span class="status active">Completed</span></td></tr>
+                <tr><td>Sarah Johnson</td><td>Requested help</td><td>09:15 AM</td><td><span class="status pending">Pending</span></td></tr>
+                <tr><td>Mike Wilson</td><td>Joined as donor</td><td>Yesterday</td><td><span class="status active">Active</span></td></tr>
+                <tr><td>Emily Chen</td><td>Account issue</td><td>2 days ago</td><td><span class="status inactive">Resolved</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.getElementById('logoutBtn').addEventListener('click', function(){
+            if(confirm('Are you sure you want to logout?')){
+                alert('Logged out successfully');
+                window.location.href = 'admin-login.html';
+            }
+        });
+        
+        // Update stats every 30 seconds (demo)
+        setInterval(() => {
+            const statValues = document.querySelectorAll('.stat-value');
+            statValues.forEach(stat => {
+                const current = parseInt(stat.textContent.replace(',',''));
+                const change = Math.floor(Math.random() * 5) - 2;
+                const newValue = Math.max(1, current + change);
+                stat.textContent = newValue.toLocaleString();
+            });
+        }, 30000);
+        
+        // Action buttons
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function(){
+                alert(`Action: ${this.textContent}`);
+            });
+        });
+    </script>
+</body>
+</html>

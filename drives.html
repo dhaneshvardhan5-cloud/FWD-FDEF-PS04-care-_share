@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareShare - Drives</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-box {
+            width: 50px;
+            height: 50px;
+            background-color: #4CAF50;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .logo-box:before {
+            content: "";
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: white;
+            top: 8px;
+            left: 12px;
+        }
+        
+        .logo-box:after {
+            content: "";
+            position: absolute;
+            width: 35px;
+            height: 15px;
+            border-radius: 10px 10px 0 0;
+            background-color: white;
+            bottom: 8px;
+            left: 8px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: #4CAF50;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .active {
+            background-color: rgba(76, 175, 80, 0.2);
+            border-bottom: 3px solid #4CAF50;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+        
+        /* Page Title */
+        .page-title {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .page-title h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .page-title p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Filters */
+        .filters-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .filters-header h2 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .search-box {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 300px;
+            font-size: 1rem;
+        }
+        
+        .create-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .create-btn:hover {
+            background-color: #3d8b40;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .filter-group label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .filter-select {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: white;
+            min-width: 180px;
+        }
+        
+        /* Drives Grid */
+        .drives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .drive-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+            transition: all 0.3s ease;
+        }
+        
+        .drive-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .drive-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+        }
+        
+        .drive-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .badge-urgent {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        .badge-active {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .badge-upcoming {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .badge-completed {
+            background-color: #f5f5f5;
+            color: #616161;
+        }
+        
+        .drive-header h3 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .drive-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .location-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+        }
+        
+        .drive-body {
+            padding: 1.5rem;
+        }
+        
+        .drive-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .drive-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .progress-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+        }
+        
+        .progress-high {
+            background-color: #2ecc71;
+            width: 85%;
+        }
+        
+        .progress-medium {
+            background-color: #f39c12;
+            width: 60%;
+        }
+        
+        .progress-low {
+            background-color: #e74c3c;
+            width: 30%;
+        }
+        
+        .progress-full {
+            background-color: #2ecc71;
+            width: 100%;
+        }
+        
+        .drive-footer {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .drive-btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #666;
+            border: 1px solid #ddd;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+        }
+        
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #3d8b40;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #4CAF50;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: #4CAF50;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #3a506b;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .drives-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .filter-options {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .filters-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .filter-controls {
+                width: 100%;
+                flex-direction: column;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .drive-footer {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .drive-btn {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .drives-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title h1 {
+                font-size: 2rem;
+            }
+            
+            .page-title p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-box"></div>
+                <h1>Care<span>Share</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="donations.html">Donations</a></li>
+                    <li><a href="drives.html" class="active">Drives</a></li>
+                    <li><a href="logistics.html">Logistics</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <div class="user-avatar">JD</div>
+                <div>
+                    <div style="font-weight: 600;">John Doe</div>
+                    <div style="font-size: 0.9rem; color: #ddd;">Donor</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Page Title -->
+        <div class="page-title">
+            <h1>Donation Drives</h1>
+            <p>Browse and participate in donation drives to help communities in need</p>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-section">
+            <div class="filters-header">
+                <h2>Active Drives</h2>
+                <div class="filter-controls">
+                    <input type="text" class="search-box" placeholder="Search drives...">
+                    <button class="create-btn">+ Create New Drive</button>
+                </div>
+            </div>
+            
+            <div class="filter-options">
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select class="filter-select" id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="urgent">Urgent</option>
+                        <option value="active">Active</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Drive Type</label>
+                    <select class="filter-select" id="typeFilter">
+                        <option value="all">All Types</option>
+                        <option value="food">Food Drive</option>
+                        <option value="clothing">Clothing Drive</option>
+                        <option value="medical">Medical Supplies</option>
+                        <option value="disaster">Disaster Relief</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Location</label>
+                    <select class="filter-select" id="locationFilter">
+                        <option value="all">All Locations</option>
+                        <option value="midwest">Midwest</option>
+                        <option value="northeast">Northeast</option>
+                        <option value="south">South</option>
+                        <option value="west">West Coast</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Sort By</label>
+                    <select class="filter-select" id="sortFilter">
+                        <option value="newest">Newest First</option>
+                        <option value="urgent">Urgent First</option>
+                        <option value="ending">Ending Soon</option>
+                        <option value="progress">Most Progress</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drives Grid -->
+        <div class="drives-grid" id="drivesContainer">
+            <!-- Drive 1 -->
+            <div class="drive-card" data-status="urgent" data-type="disaster" data-location="midwest">
+                <div class="drive-header">
+                    <span class="drive-badge badge-urgent">Urgent</span>
+                    <h3>Midwest Flood Relief</h3>
+                    <div class="drive-meta">
+                        <div class="location">
+                            <div class="location-dot"></div>
+                            <span>Springfield, IL</span>
+                        </div>
+                        <div>Ends in 5 days</div>
+                    </div>
+                </div>
+                <div class="drive-body">
+                    <p class="drive-description">Emergency drive to provide essential supplies to families affected by recent flooding in the Midwest region. Food, water, clothing, and shelter materials needed.</p>
+                    
+                    <div class="drive-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">247</div>
+                            <div class="stat-label">Donations</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">58</div>
+                            <div class="stat-label">Families Helped</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">65%</div>
+                            <div class="stat-label">Goal</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span>Goal Progress</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-high"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="drive-footer">
+                    <button class="drive-btn btn-secondary">View Details</button>
+                    <button class="drive-btn btn-primary donate-btn">Donate Now</button>
+                </div>
+            </div>
+            
+            <!-- Drive 2 -->
+            <div class="drive-card" data-status="active" data-type="clothing" data-location="northeast">
+                <div class="drive-header">
+                    <span class="drive-badge badge-active">Active</span>
+                    <h3>Winter Clothing Drive</h3>
+                    <div class="drive-meta">
+                        <div class="location">
+                            <div class="location-dot"></div>
+                            <span>Chicago, IL</span>
+                        </div>
+                        <div>Ends in 15 days</div>
+                    </div>
+                </div>
+                <div class="drive-body">
+                    <p class="drive-description">Providing warm clothing to homeless shelters and families in need during the harsh winter months. Coats, gloves, hats, and blankets are most needed.</p>
+                    
+                    <div class="drive-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">589</div>
+                            <div class="stat-label">Items Collected</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">42</div>
+                            <div class="stat-label">Days Active</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">85%</div>
+                            <div class="stat-label">Goal</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span>Goal Progress</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-high"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="drive-footer">
+                    <button class="drive-btn btn-secondary">View Details</button>
+                    <button class="drive-btn btn-primary donate-btn">Contribute</button>
+                </div>
+            </div>
+            
+            <!-- Drive 3 -->
+            <div class="drive-card" data-status="active" data-type="food" data-location="south">
+                <div class="drive-header">
+                    <span class="drive-badge badge-active">Active</span>
+                    <h3>Emergency Food Supply</h3>
+                    <div class="drive-meta">
+                        <div class="location">
+                            <div class="location-dot"></div>
+                            <span>Detroit, MI</span>
+                        </div>
+                        <div>Ends in 22 days</div>
+                    </div>
+                </div>
+                <div class="drive-body">
+                    <p class="drive-description">Collecting non-perishable food items for food banks serving communities with high food insecurity. Canned goods, rice, pasta, and baby formula needed.</p>
+                    
+                    <div class="drive-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">412</div>
+                            <div class="stat-label">Food Packages</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">28</div>
+                            <div class="stat-label">Days Active</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">60%</div>
+                            <div class="stat-label">Goal</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span>Goal Progress</span>
+                            <span>60%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-medium"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="drive-footer">
+                    <button class="drive-btn btn-secondary">View Details</button>
+                    <button class="drive-btn btn-primary donate-btn">Contribute</button>
+                </div>
+            </div>
+            
+            <!-- Drive 4 -->
+            <div class="drive-card" data-status="upcoming" data-type="medical" data-location="west">
+                <div class="drive-header">
+                    <span class="drive-badge badge-upcoming">Upcoming</span>
+                    <h3>Medical Supplies Drive</h3>
+                    <div class="drive-meta">
+                        <div class="location">
+                            <div class="location-dot"></div>
+                            <span>Los Angeles, CA</span>
+                        </div>
+                        <div>Starts in 7 days</div>
+                    </div>
+                </div>
+                <div class="drive-body">
+                    <p class="drive-description">Collecting essential medical supplies for community clinics serving low-income populations. Bandages, masks, gloves, and basic medications needed.</p>
+                    
+                    <div class="drive-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">Donations</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">30</div>
+                            <div class="stat-label">Day Duration</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">0%</div>
+                            <div class="stat-label">Goal</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span>Goal Progress</span>
+                            <span>0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-low"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="drive-footer">
+                    <button class="drive-btn btn-secondary">View Details</button>
+                    <button class="drive-btn btn-primary donate-btn">Set Reminder</button>
+                </div>
+            </div>
+            
+            <!-- Drive 5 -->
+            <div class="drive-card" data-status="active" data-type="disaster" data-location="south">
+                <div class="drive-header">
+                    <span class="drive-badge badge-active">Active</span>
+                    <h3>Hurricane Relief Effort</h3>
+                    <div class="drive-meta">
+                        <div class="location">
+                            <div class="location-dot"></div>
+                            <span>Miami, FL</span>
+                        </div>
+                        <div>Ends in 10 days</div>
+                    </div>
+                </div>
+                <div class="drive-body">
+                    <p class="drive-description">Providing emergency supplies and rebuilding materials for communities affected by recent hurricanes. Tarps, water, generators, and cleaning supplies needed.</p>
+                    
+                    <div class="drive-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">723</div>
+                            <div class="stat-label">Supplies Sent</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">35</div>
+                            <div class="stat-label">Days Active</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">45%</div>
+                            <div class="stat-label">Goal</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span>Goal Progress</span>
+                            <span>45%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-medium"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="drive-footer">
+                    <button class="drive-btn btn-secondary">View Details</button>
+                    <button class="drive-btn btn-primary donate-btn">Contribute</button>
+                </div>
+            </div>
+            
+            <!-- Drive 6 -->
+            <div class="drive-card" data-status="completed" data-type="food" data-location="northeast">
+                <div class="drive-header">
+                    <span class="drive-badge badge-completed">Completed</span>
+                    <h3>Thanksgiving Food Drive</h3>
+                    <div class="drive-meta">
+                        <div class="location">
+                            <div class="location-dot"></div>
+                            <span>New York, NY</span>
+                        </div>
+                        <div>Completed Nov 25</div>
+                    </div>
+                </div>
+                <div class="drive-body">
+                    <p class="drive-description">Annual drive to provide Thanksgiving meals to families in need across the tri-state area. Successfully delivered meals to over 1,200 families.</p>
+                    
+                    <div class="drive-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">1,245</div>
+                            <div class="stat-label">Meals Provided</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">30</div>
+                            <div class="stat-label">Days Duration</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">125%</div>
+                            <div class="stat-label">Goal</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span>Goal Progress</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-full"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="drive-footer">
+                    <button class="drive-btn btn-secondary">View Report</button>
+                    <button class="drive-btn btn-primary donate-btn">See Impact</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>CareShare</h4>
+                    <p>Connecting donors with those in need during emergencies. Our mission is to improve living conditions through organized donation drives and transparent operations.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Current Drives</a></li>
+                        <li><a href="#">Become a Donor</a></li>
+                        <li><a href="#">Request Assistance</a></li>
+                        <li><a href="#">Volunteer Opportunities</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>123 Charity Ave, Chicago, IL</li>
+                        <li>(555) 123-HELP</li>
+                        <li>info@careshare.org</li>
+                        <li>www.careshare.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 CareShare - Emergency Donation Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get elements
+            const statusFilter = document.getElementById('statusFilter');
+            const typeFilter = document.getElementById('typeFilter');
+            const locationFilter = document.getElementById('locationFilter');
+            const sortFilter = document.getElementById('sortFilter');
+            const searchBox = document.querySelector('.search-box');
+            const createBtn = document.querySelector('.create-btn');
+            const donateButtons = document.querySelectorAll('.donate-btn');
+            const driveCards = document.querySelectorAll('.drive-card');
+            const drivesContainer = document.getElementById('drivesContainer');
+            
+            // Create Drive button
+            createBtn.addEventListener('click', function() {
+                alert('Opening drive creation form...');
+            });
+            
+            // Donate button functionality
+            donateButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const card = this.closest('.drive-card');
+                    const driveName = card.querySelector('h3').textContent;
+                    const driveStatus = card.querySelector('.drive-badge').textContent;
+                    
+                    if (driveStatus === 'Upcoming') {
+                        alert(`Reminder set for "${driveName}" drive!`);
+                    } else if (driveStatus === 'Completed') {
+                        alert(`Opening impact report for "${driveName}"`);
+                    } else {
+                        alert(`Thank you for donating to "${driveName}"!`);
+                    }
+                });
+            });
+            
+            // View Details button functionality
+            const viewButtons = document.querySelectorAll('.btn-secondary');
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const card = this.closest('.drive-card');
+                    const driveName = card.querySelector('h3').textContent;
+                    const buttonText = this.textContent;
+                    
+                    if (buttonText === 'View Report') {
+                        alert(`Opening detailed report for "${driveName}"`);
+                    } else {
+                        alert(`Showing details for "${driveName}" drive`);
+                    }
+                });
+            });
+            
+            // Filter functionality
+            function filterDrives() {
+                const statusValue = statusFilter.value;
+                const typeValue = typeFilter.value;
+                const locationValue = locationFilter.value;
+                const searchValue = searchBox.value.toLowerCase();
+                
+                driveCards.forEach(card => {
+                    const status = card.getAttribute('data-status');
+                    const type = card.getAttribute('data-type');
+                    const location = card.getAttribute('data-location');
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('.drive-description').textContent.toLowerCase();
+                    
+                    let showCard = true;
+                    
+                    // Filter by status
+                    if (statusValue !== 'all' && status !== statusValue) {
+                        showCard = false;
+                    }
+                    
+                    // Filter by type
+                    if (typeValue !== 'all' && type !== typeValue) {
+                        showCard = false;
+                    }
+                    
+                    // Filter by location
+                    if (locationValue !== 'all' && location !== locationValue) {
+                        showCard = false;
+                    }
+                    
+                    // Filter by search
+                    if (searchValue && !title.includes(searchValue) && !description.includes(searchValue)) {
+                        showCard = false;
+                    }
+                    
+                    // Show/hide card
+                    card.style.display = showCard ? 'block' : 'none';
+                });
+                
+                // Sort drives
+                sortDrives(sortFilter.value);
+            }
+            
+            // Sort functionality
+            function sortDrives(sortBy) {
+                const cardsArray = Array.from(driveCards).filter(card => card.style.display !== 'none');
+                
+                cardsArray.sort((a, b) => {
+                    if (sortBy === 'urgent') {
+                        const aStatus = a.getAttribute('data-status');
+                        const bStatus = b.getAttribute('data-status');
+                        if (aStatus === 'urgent' && bStatus !== 'urgent') return -1;
+                        if (aStatus !== 'urgent' && bStatus === 'urgent') return 1;
+                        return 0;
+                    } else if (sortBy === 'ending') {
+                        // Simple simulation - in real app would use actual end dates
+                        const aText = a.querySelector('.drive-meta div:nth-child(2)').textContent;
+                        const bText = b.querySelector('.drive-meta div:nth-child(2)').textContent;
+                        
+                        // Extract numbers from text like "Ends in 5 days"
+                        const aDays = parseInt(aText.match(/\d+/)) || 999;
+                        const bDays = parseInt(bText.match(/\d+/)) || 999;
+                        
+                        return aDays - bDays;
+                    } else if (sortBy === 'progress') {
+                        const aProgress = parseInt(a.querySelector('.progress-header span:last-child').textContent);
+                        const bProgress = parseInt(b.querySelector('.progress-header span:last-child').textContent);
+                        
+                        return bProgress - aProgress;
+                    }
+                    // Default: newest first (original order)
+                    return 0;
+                });
+                
+                // Reorder cards in container
+                cardsArray.forEach(card => {
+                    drivesContainer.appendChild(card);
+                });
+            }
+            
+            // Add event listeners to filters
+            statusFilter.addEventListener('change', filterDrives);
+            typeFilter.addEventListener('change', filterDrives);
+            locationFilter.addEventListener('change', filterDrives);
+            sortFilter.addEventListener('change', filterDrives);
+            searchBox.addEventListener('input', filterDrives);
+            
+            // Card hover effects
+            driveCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.1)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.05)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

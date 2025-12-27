@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics Dashboard - CareShare</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8e53 100%);
+            color: white;
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: #2c3e50;
+        }
+        
+        .logo::before {
+            content: "🚚";
+            font-size: 2.5rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .user-role {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-role::before {
+            content: "👨‍💼";
+        }
+        
+        .logout-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .logout-btn::before {
+            content: "🚪";
+            margin-right: 8px;
+        }
+        
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            border-top: 4px solid #ff6b35;
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+        }
+        
+        .sidebar-nav li {
+            margin-bottom: 8px;
+        }
+        
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            color: #555;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .sidebar-nav a:hover, .sidebar-nav a.active {
+            background-color: #fff5e6;
+            color: #ff6b35;
+        }
+        
+        .sidebar-nav a.active {
+            background-color: #fff5e6;
+            color: #ff6b35;
+            font-weight: 600;
+            border-left: 4px solid #ff6b35;
+        }
+        
+        .sidebar-nav a::before {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .sidebar-nav li:nth-child(1) a::before { content: "📊"; }
+        .sidebar-nav li:nth-child(2) a::before { content: "🚚"; }
+        .sidebar-nav li:nth-child(3) a::before { content: "🗺️"; }
+        .sidebar-nav li:nth-child(4) a::before { content: "📦"; }
+        .sidebar-nav li:nth-child(5) a::before { content: "👥"; }
+        .sidebar-nav li:nth-child(6) a::before { content: "💰"; }
+        .sidebar-nav li:nth-child(7) a::before { content: "⚙️"; }
+        
+        /* Alerts */
+        .alerts-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .alert-item {
+            background: #fff8e6;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #ffa726;
+            font-size: 0.9rem;
+        }
+        
+        .alert-item::before {
+            content: "⚠️";
+            margin-right: 8px;
+        }
+        
+        .alert-item.urgent {
+            background: #ffebee;
+            border-left-color: #f44336;
+        }
+        
+        .alert-item.urgent::before {
+            content: "🚨";
+        }
+        
+        /* Main Content */
+        .dashboard-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid #ff6b35;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Delivery Table */
+        .delivery-table {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .table-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .table-title::before {
+            content: "📋";
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        th {
+            background: #f8f9fa;
+            padding: 16px;
+            text-align: left;
+            color: #2c3e50;
+            font-weight: 600;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        tr:hover {
+            background: #f8fafc;
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .status-transit {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .status-delivered {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .status-pending {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            margin-right: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .track-btn {
+            background: #2196f3;
+            color: white;
+        }
+        
+        .track-btn::before {
+            content: "📍";
+            margin-right: 5px;
+        }
+        
+        .update-btn {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .update-btn::before {
+            content: "✏️";
+            margin-right: 5px;
+        }
+        
+        /* Map Section */
+        .map-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .map-placeholder {
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .map-placeholder::before {
+            content: "🗺️";
+            font-size: 4rem;
+            opacity: 0.3;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .map-text {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        /* Inventory Summary */
+        .inventory-summary {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .inventory-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4caf50;
+            transition: transform 0.3s ease;
+        }
+        
+        .inventory-item:hover {
+            transform: translateY(-3px);
+        }
+        
+        .inventory-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .inventory-quantity {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4caf50;
+            margin-bottom: 5px;
+        }
+        
+        .inventory-status {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .action-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .action-card:hover {
+            background: #fff5e6;
+            border-color: #ff6b35;
+            transform: translateY(-3px);
+        }
+        
+        .action-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .action-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions-grid, .inventory-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>Care<span>Share</span> Logistics</h1>
+            </div>
+            <div class="user-info">
+                <div class="user-role">Logistics Coordinator</div>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active">Dashboard</a></li>
+                    <li><a href="#">Active Deliveries</a></li>
+                    <li><a href="#">Route Planning</a></li>
+                    <li><a href="#">Inventory</a></li>
+                    <li><a href="#">Driver Management</a></li>
+                    <li><a href="#">Cost Analysis</a></li>
+                    <li><a href="#">Settings</a></li>
+                </ul>
+            </nav>
+            
+            <div class="alerts-section">
+                <h3 style="color: #2c3e50; margin-bottom: 15px;">🚨 Urgent Alerts</h3>
+                <div class="alert-item urgent">Delivery #DLV-4258 delayed due to weather</div>
+                <div class="alert-item">Low stock: Winter coats</div>
+                <div class="alert-item">Driver #3 requesting assistance</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <h3>Active Deliveries</h3>
+                        <div class="stat-icon">🚚</div>
+                    </div>
+                    <div class="stat-value">18</div>
+                    <div class="stat-label">+3 since yesterday</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <h3>Inventory Items</h3>
+                        <div class="stat-icon">📦</div>
+                    </div>
+                    <div class="stat-value">1,248</div>
+                    <div class="stat-label">96 items available</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <h3>On-time Rate</h3>
+                        <div class="stat-icon">⏰</div>
+                    </div>
+                    <div class="stat-value">98%</div>
+                    <div class="stat-label">↑ 2% from last week</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <h3>Fuel Cost</h3>
+                        <div class="stat-icon">⛽</div>
+                    </div>
+                    <div class="stat-value">₹1,24,500</div>
+                    <div class="stat-label">Last month total</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2 class="table-title">⚡ Quick Actions</h2>
+                <div class="actions-grid">
+                    <div class="action-card" id="planRoute">
+                        <span class="action-icon">🗺️</span>
+                        <div class="action-label">Plan Route</div>
+                    </div>
+                    <div class="action-card" id="updateInventory">
+                        <span class="action-icon">📦</span>
+                        <div class="action-label">Update Inventory</div>
+                    </div>
+                    <div class="action-card" id="assignDriver">
+                        <span class="action-icon">👨‍✈️</span>
+                        <div class="action-label">Assign Driver</div>
+                    </div>
+                    <div class="action-card" id="trackDelivery">
+                        <span class="action-icon">📍</span>
+                        <div class="action-label">Track Delivery</div>
+                    </div>
+                    <div class="action-card" id="generateReport">
+                        <span class="action-icon">📊</span>
+                        <div class="action-label">Generate Report</div>
+                    </div>
+                    <div class="action-card" id="emergencyProtocol">
+                        <span class="action-icon">🚨</span>
+                        <div class="action-label">Emergency</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Table -->
+            <div class="delivery-table">
+                <div class="table-header">
+                    <h2 class="table-title">Today's Deliveries</h2>
+                    <button class="action-btn update-btn" id="addDeliveryBtn">Add Delivery</button>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Delivery ID</th>
+                            <th>Destination</th>
+                            <th>Items</th>
+                            <th>Driver</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#DLV-4258</td>
+                            <td>Springfield, IL</td>
+                            <td>Food & Clothing (24 items)</td>
+                            <td>Michael R.</td>
+                            <td><span class="status-badge status-transit">In Transit</span></td>
+                            <td>
+                                <button class="action-btn track-btn">Track</button>
+                                <button class="action-btn update-btn">Update</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#DLV-4257</td>
+                            <td>Chicago, IL</td>
+                            <td>Winter Supplies (15 items)</td>
+                            <td>Sarah L.</td>
+                            <td><span class="status-badge status-pending">Awaiting</span></td>
+                            <td>
+                                <button class="action-btn track-btn">Track</button>
+                                <button class="action-btn update-btn">Update</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#DLV-4256</td>
+                            <td>Detroit, MI</td>
+                            <td>Medical Kits (8 items)</td>
+                            <td>James K.</td>
+                            <td><span class="status-badge status-delivered">Delivered</span></td>
+                            <td>
+                                <button class="action-btn track-btn">Track</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#DLV-4255</td>
+                            <td>Milwaukee, WI</td>
+                            <td>Emergency Food (32 items)</td>
+                            <td>David M.</td>
+                            <td><span class="status-badge status-transit">In Transit</span></td>
+                            <td>
+                                <button class="action-btn track-btn">Track</button>
+                                <button class="action-btn update-btn">Update</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Map & Inventory -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+                <!-- Map -->
+                <div class="map-container">
+                    <h2 class="table-title">Delivery Map</h2>
+                    <div class="map-placeholder">
+                        <div class="map-text">
+                            <div>Interactive Delivery Map</div>
+                            <small>Live tracking of all vehicles</small>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px; display: flex; gap: 15px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 5px;">
+                            <div style="width: 12px; height: 12px; background: #e74c3c; border-radius: 50%;"></div>
+                            <small>Urgent Delivery</small>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 5px;">
+                            <div style="width: 12px; height: 12px; background: #3498db; border-radius: 50%;"></div>
+                            <small>In Transit</small>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 5px;">
+                            <div style="width: 12px; height: 12px; background: #2ecc71; border-radius: 50%;"></div>
+                            <small>Delivered</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory -->
+                <div class="inventory-summary">
+                    <h2 class="table-title">Inventory Summary</h2>
+                    <div class="inventory-grid">
+                        <div class="inventory-item">
+                            <div class="inventory-name">Winter Coats</div>
+                            <div class="inventory-quantity">245</div>
+                            <div class="inventory-status">24 in transit</div>
+                        </div>
+                        <div class="inventory-item">
+                            <div class="inventory-name">Canned Food</div>
+                            <div class="inventory-quantity">1,024</div>
+                            <div class="inventory-status">Adequate stock</div>
+                        </div>
+                        <div class="inventory-item">
+                            <div class="inventory-name">Blankets</div>
+                            <div class="inventory-quantity">189</div>
+                            <div class="inventory-status">Low stock</div>
+                        </div>
+                        <div class="inventory-item">
+                            <div class="inventory-name">Medical Kits</div>
+                            <div class="inventory-quantity">56</div>
+                            <div class="inventory-status">12 in transit</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="planRouteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🗺️ Plan New Route</h2>
+                <button class="close-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Route Name</label>
+                    <input type="text" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 6px;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Start Location</label>
+                    <select style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 6px;">
+                        <option>Warehouse A</option>
+                        <option>Warehouse B</option>
+                        <option>Distribution Center</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Destination</label>
+                    <input type="text" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 6px;" placeholder="Enter destination">
+                </div>
+                <button style="width: 100%; padding: 12px; background: #ff6b35; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">
+                    Plan Route
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality
+        const modal = document.getElementById('planRouteModal');
+        const closeModal = document.querySelector('.close-modal');
+        
+        // Open modal buttons
+        document.getElementById('planRoute').addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+        
+        document.getElementById('addDeliveryBtn').addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to logout?')) {
+                alert('Logged out successfully');
+                window.location.href = 'login.html';
+            }
+        });
+        
+        // Quick action buttons
+        document.querySelectorAll('.action-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const action = this.querySelector('.action-label').textContent;
+                alert(`Action: ${action} - This would open the ${action} interface`);
+            });
+        });
+        
+        // Table action buttons
+        document.querySelectorAll('.track-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const deliveryId = this.closest('tr').querySelector('td:first-child').textContent;
+                alert(`Tracking delivery ${deliveryId} on map...`);
+            });
+        });
+        
+        // Auto-update stats every 30 seconds
+        setInterval(() => {
+            const statValues = document.querySelectorAll('.stat-value');
+            statValues.forEach((stat, index) => {
+                let current = stat.textContent;
+                if (index === 0) { // Deliveries
+                    let num = parseInt(current);
+                    let change = Math.floor(Math.random() * 3) - 1;
+                    stat.textContent = Math.max(0, num + change);
+                } else if (index === 3) { // Fuel cost
+                    let num = parseInt(current.replace(/[^0-9]/g, ''));
+                    let change = Math.floor(Math.random() * 2000) - 500;
+                    stat.textContent = '₹' + Math.max(100000, num + change).toLocaleString('en-IN');
+                }
+            });
+        }, 30000);
+        
+        // Simulate live updates
+        setInterval(() => {
+            const alerts = document.querySelectorAll('.alert-item');
+            alerts.forEach(alert => {
+                if (Math.random() > 0.7) {
+                    alert.style.opacity = alert.style.opacity === '0.5' ? '1' : '0.5';
+                }
+            });
+        }, 2000);
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                modal.style.display = 'flex';
+            }
+            if (e.key === 'Escape') {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

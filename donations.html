@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DONATIONS HISTORY - CARESHARE</title>
+    <style>
+        /* ===== BOLD GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c2461 0%, #1e3799 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ===== BOLD HEADER ===== */
+        .bold-header {
+            background: linear-gradient(90deg, #ff6b6b 0%, #ff8e53 100%);
+            padding: 25px 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+            border: 3px solid #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bold-header::before {
+            content: "🔥";
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-big {
+            font-size: 2.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 3px 3px 0 #e55039;
+        }
+
+        .logo-big span {
+            color: #0c2461;
+            -webkit-text-stroke: 1px white;
+        }
+
+        .header-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ffdd59;
+            text-shadow: 2px 2px 0 #ff9f1a;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* ===== BOLD FILTERS ===== */
+        .bold-filters {
+            background: linear-gradient(135deg, #4a69bd 0%, #6a89cc 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(74, 105, 189, 0.3);
+            border: 3px solid #ffdd59;
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filter-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .filter-title::before {
+            content: "🎯";
+            font-size: 2rem;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: #ffdd59;
+        }
+
+        .bold-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid #0c2461;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0c2461;
+            transition: all 0.3s;
+        }
+
+        .bold-input:focus {
+            outline: none;
+            border-color: #ffdd59;
+            box-shadow: 0 0 20px rgba(255, 221, 89, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .bold-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .bold-btn-primary {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: white;
+            flex: 2;
+            border: 3px solid #fff;
+        }
+
+        .bold-btn-secondary {
+            background: linear-gradient(135deg, #78e08f 0%, #38ada9 100%);
+            color: white;
+            flex: 1;
+            border: 3px solid #fff;
+        }
+
+        .bold-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== BOLD DONATIONS TABLE ===== */
+        .bold-table-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 4px solid #ff6b6b;
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .table-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #0c2461;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .table-title::before {
+            content: "📊";
+            font-size: 2.5rem;
+        }
+
+        .table-search {
+            position: relative;
+            width: 300px;
+        }
+
+        .table-search input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            background: #f1f2f6;
+            border: 3px solid #4a69bd;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0c2461;
+        }
+
+        .table-search::after {
+            content: "🔍";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+        }
+
+        .bold-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .bold-table thead {
+            background: linear-gradient(90deg, #0c2461 0%, #1e3799 100%);
+        }
+
+        .bold-table th {
+            padding: 20px;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-right: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bold-table th:last-child {
+            border-right: none;
+        }
+
+        .bold-table tbody tr {
+            transition: all 0.3s;
+        }
+
+        .bold-table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .bold-table tbody tr:nth-child(odd) {
+            background: white;
+        }
+
+        .bold-table tbody tr:hover {
+            background: linear-gradient(90deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 142, 83, 0.1) 100%);
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .bold-table td {
+            padding: 20px;
+            color: #2c3e50;
+            font-weight: 600;
+            border-bottom: 2px solid #f1f2f6;
+        }
+
+        .donor-cell {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .donor-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            border: 3px solid #0c2461;
+        }
+
+        .donor-info h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #0c2461;
+            margin-bottom: 5px;
+        }
+
+        .donor-info p {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .items-cell {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .item-tag {
+            background: linear-gradient(135deg, #78e08f 0%, #38ada9 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 2px solid white;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-badge {
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            border: 3px solid white;
+        }
+
+        .status-delivered {
+            background: linear-gradient(135deg, #78e08f 0%, #38ada9 100%);
+            color: white;
+        }
+
+        .status-pending {
+            background: linear-gradient(135deg, #ff9f1a 0%, #ffda79 100%);
+            color: #0c2461;
+        }
+
+        .status-completed {
+            background: linear-gradient(135deg, #4a69bd 0%, #6a89cc 100%);
+            color: white;
+        }
+
+        .value-cell {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #0c2461;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .value-cell::before {
+            content: "₹";
+            color: #ff6b6b;
+            margin-right: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .view-btn {
+            background: linear-gradient(135deg, #4a69bd 0%, #6a89cc 100%);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #ff9f1a 0%, #ffda79 100%);
+            color: #0c2461;
+            border: 2px solid #0c2461;
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* ===== BOLD PAGINATION ===== */
+        .bold-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .page-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            border: 3px solid white;
+            background: linear-gradient(135deg, #4a69bd 0%, #6a89cc 100%);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-btn:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .page-btn.active {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(255, 107, 107, 0.5);
+        }
+
+        /* ===== BOLD FOOTER ===== */
+        .bold-footer {
+            background: linear-gradient(90deg, #0c2461 0%, #1e3799 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 30px;
+            text-align: center;
+            border: 3px solid #ffdd59;
+            box-shadow: 0 10px 30px rgba(12, 36, 97, 0.3);
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffdd59;
+            margin-bottom: 10px;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .table-search {
+                width: 100%;
+            }
+            
+            .bold-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- BOLD HEADER -->
+    <header class="bold-header">
+        <div class="header-top">
+            <div class="logo-big">DONATION <span>HISTORY</span></div>
+            <button class="bold-btn bold-btn-secondary" id="exportBtn">📥 EXPORT DATA</button>
+        </div>
+        
+        <div class="header-stats">
+            <div class="stat-item pulse">
+                <div class="stat-number">42</div>
+                <div class="stat-label">TOTAL DONATIONS</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">₹3,65,000</div>
+                <div class="stat-label">TOTAL VALUE</div>
+            </div>
+            <div class="stat-item pulse">
+                <div class="stat-number">187</div>
+                <div class="stat-label">ITEMS DONATED</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">324</div>
+                <div class="stat-label">PEOPLE HELPED</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BOLD FILTERS -->
+    <section class="bold-filters">
+        <div class="filter-header">
+            <h2 class="filter-title">FILTER DONATIONS</h2>
+            <button class="bold-btn bold-btn-secondary" id="clearFilters">🔄 CLEAR ALL</button>
+        </div>
+        
+        <div class="filter-grid">
+            <div class="filter-group">
+                <label>📅 DATE RANGE</label>
+                <input type="text" class="bold-input" placeholder="Select Date Range">
+            </div>
+            <div class="filter-group">
+                <label>📦 DONATION TYPE</label>
+                <select class="bold-input">
+                    <option>ALL TYPES</option>
+                    <option>FOOD ITEMS</option>
+                    <option>CLOTHING</option>
+                    <option>MEDICAL SUPPLIES</option>
+                    <option>MONETARY</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>⚡ STATUS</label>
+                <select class="bold-input">
+                    <option>ALL STATUS</option>
+                    <option>COMPLETED</option>
+                    <option>PENDING</option>
+                    <option>DELIVERED</option>
+                    <option>CANCELLED</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>🎯 DRIVE/EVENT</label>
+                <select class="bold-input">
+                    <option>ALL DRIVES</option>
+                    <option>WINTER RELIEF 2024</option>
+                    <option>FLOOD RELIEF</option>
+                    <option>FOOD DRIVE 2023</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="bold-btn bold-btn-primary" id="applyFilters">
+                🔍 APPLY FILTERS
+            </button>
+            <button class="bold-btn bold-btn-secondary">
+                💾 SAVE FILTER
+            </button>
+        </div>
+    </section>
+
+    <!-- BOLD DONATIONS TABLE -->
+    <section class="bold-table-container">
+        <div class="table-header">
+            <h2 class="table-title">ALL DONATIONS (42 RECORDS)</h2>
+            <div class="table-search">
+                <input type="text" placeholder="Search donations...">
+            </div>
+        </div>
+        
+        <table class="bold-table">
+            <thead>
+                <tr>
+                    <th>DATE</th>
+                    <th>DONOR</th>
+                    <th>ITEMS DONATED</th>
+                    <th>DRIVE</th>
+                    <th>STATUS</th>
+                    <th>VALUE</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>2024-01-15</strong></td>
+                    <td>
+                        <div class="donor-cell">
+                            <div class="donor-avatar">JS</div>
+                            <div class="donor-info">
+                                <h4>JOHN SMITH</h4>
+                                <p>Individual Donor</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="items-cell">
+                            <span class="item-tag">Winter Coats (5)</span>
+                            <span class="item-tag">Blankets (8)</span>
+                            <span class="item-tag">Gloves (12)</span>
+                        </div>
+                    </td>
+                    <td><strong>Winter Relief 2024</strong></td>
+                    <td><span class="status-badge status-delivered">DELIVERED</span></td>
+                    <td class="value-cell">25,000</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn view-btn">👁️</button>
+                            <button class="action-btn edit-btn">✏️</button>
+                            <button class="action-btn delete-btn">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>2024-01-10</strong></td>
+                    <td>
+                        <div class="donor-cell">
+                            <div class="donor-avatar">AC</div>
+                            <div class="donor-info">
+                                <h4>ABC CORPORATION</h4>
+                                <p>Corporate Partner</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="items-cell">
+                            <span class="item-tag">Canned Food (100)</span>
+                            <span class="item-tag">Rice (50kg)</span>
+                            <span class="item-tag">Oil (20L)</span>
+                        </div>
+                    </td>
+                    <td><strong>Food Drive 2023</strong></td>
+                    <td><span class="status-badge status-completed">COMPLETED</span></td>
+                    <td class="value-cell">85,000</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn view-btn">👁️</button>
+                            <button class="action-btn edit-btn">✏️</button>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>2023-12-20</strong></td>
+                    <td>
+                        <div class="donor-cell">
+                            <div class="donor-avatar">MD</div>
+                            <div class="donor-info">
+                                <h4>MARIA DAVIS</h4>
+                                <p>Individual Donor</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="items-cell">
+                            <span class="item-tag">Medical Kits (15)</span>
+                            <span class="item-tag">First Aid Supplies</span>
+                        </div>
+                    </td>
+                    <td><strong>Flood Relief</strong></td>
+                    <td><span class="status-badge status-pending">PENDING</span></td>
+                    <td class="value-cell">45,000</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn view-btn">👁️</button>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>2023-12-15</strong></td>
+                    <td>
+                        <div class="donor-cell">
+                            <div class="donor-avatar">RT</div>
+                            <div class="donor-info">
+                                <h4>ROBERT THOMPSON</h4>
+                                <p>Regular Donor</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="items-cell">
+                            <span class="item-tag">Monetary Donation</span>
+                        </div>
+                    </td>
+                    <td><strong>Holiday Giving</strong></td>
+                    <td><span class="status-badge status-delivered">DELIVERED</span></td>
+                    <td class="value-cell">50,000</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn view-btn">👁️</button>
+                            <button class="action-btn edit-btn">✏️</button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <!-- PAGINATION -->
+        <div class="bold-pagination">
+            <button class="page-btn">❮</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+            <button class="page-btn">❯</button>
+        </div>
+    </section>
+
+    <!-- BOLD FOOTER -->
+    <footer class="bold-footer">
+        <p class="footer-text">CARESHARE DONATIONS PLATFORM • TRANSPARENCY & ACCOUNTABILITY GUARANTEED</p>
+        <p class="copyright">© 2024 CARESHARE FOUNDATION. ALL RIGHTS RESERVED. POWERED BY COMPASSION.</p>
+    </footer>
+
+    <script>
+        // === BOLD INTERACTIVITY ===
+        const donations = [
+            {date:'2024-01-15', donor:'John Smith', type:'Individual', items:['Winter Coats','Blankets','Gloves'], drive:'Winter Relief', status:'delivered', value:'25,000'},
+            {date:'2024-01-10', donor:'ABC Corporation', type:'Corporate', items:['Canned Food','Rice','Oil'], drive:'Food Drive', status:'completed', value:'85,000'},
+            {date:'2023-12-20', donor:'Maria Davis', type:'Individual', items:['Medical Kits','First Aid'], drive:'Flood Relief', status:'pending', value:'45,000'},
+            {date:'2023-12-15', donor:'Robert Thompson', type:'Regular', items:['Monetary'], drive:'Holiday Giving', status:'delivered', value:'50,000'},
+            {date:'2023-12-10', donor:'Sarah Wilson', type:'Community', items:['Hygiene Kits','Soap','Shampoo'], drive:'Flood Relief', status:'delivered', value:'35,000'},
+            {date:'2023-11-25', donor:'James Patterson', type:'Individual', items:['Baby Formula','Diapers','Clothes'], drive:'Winter Relief', status:'pending', value:'28,000'},
+        ];
+
+        // Apply Filters Button
+        document.getElementById('applyFilters').addEventListener('click', function() {
+            this.innerHTML = '⚡ FILTERING...';
+            this.style.background = 'linear-gradient(135deg, #78e08f 0%, #38ada9 100%)';
+            
+            setTimeout(() => {
+                this.innerHTML = '✅ FILTERS APPLIED';
+                alert('🎉 Filters applied successfully! Showing filtered results.');
+                setTimeout(() => {
+                    this.innerHTML = '🔍 APPLY FILTERS';
+                    this.style.background = 'linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%)';
+                }, 2000);
+            }, 1500);
+        });
+
+        // Clear Filters Button
+        document.getElementById('clearFilters').addEventListener('click', function() {
+            const inputs = document.querySelectorAll('.bold-input');
+            inputs.forEach(input => {
+                if(input.tagName === 'SELECT') input.selectedIndex = 0;
+                else input.value = '';
+            });
+            
+            this.innerHTML = '✨ CLEARED!';
+            this.style.background = 'linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%)';
+            
+            setTimeout(() => {
+                this.innerHTML = '🔄 CLEAR ALL';
+                this.style.background = 'linear-gradient(135deg, #78e08f 0%, #38ada9 100%)';
+            }, 1500);
+            
+            alert('🧹 All filters cleared! Showing all donations.');
+        });
+
+        // Export Data Button
+        document.getElementById('exportBtn').addEventListener('click', function() {
+            this.innerHTML = '⏳ EXPORTING...';
+            
+            setTimeout(() => {
+                this.innerHTML = '📊 DOWNLOADING CSV';
+                alert('📥 Exporting 42 donation records to CSV file...');
+                
+                setTimeout(() => {
+                    this.innerHTML = '✅ EXPORT COMPLETE';
+                    setTimeout(() => {
+                        this.innerHTML = '📥 EXPORT DATA';
+                    }, 2000);
+                }, 1000);
+            }, 1000);
+        });
+
+        // Action Buttons
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const donorName = this.closest('tr').querySelector('.donor-info h4').textContent;
+                alert(`👁️ Viewing detailed information for ${donorName}'s donation`);
+            });
+        });
+
+        document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const donorName = this.closest('tr').querySelector('.donor-info h4').textContent;
+                alert(`✏️ Editing donation record for ${donorName}`);
+            });
+        });
+
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const donorName = this.closest('tr').querySelector('.donor-info h4').textContent;
+                if(confirm(`⚠️ Delete ${donorName}'s donation record?`)) {
+                    const row = this.closest('tr');
+                    row.style.transform = 'translateX(100%)';
+                    row.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        row.remove();
+                        updateStats();
+                        alert(`🗑️ Donation from ${donorName} deleted successfully!`);
+                    }, 500);
+                }
+            });
+        });
+
+        // Pagination
+        document.querySelectorAll('.page-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if(this.textContent === '❮' || this.textContent === '❯') return;
+                
+                document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Add page flip effect
+                const tableContainer = document.querySelector('.bold-table-container');
+                tableContainer.style.opacity = '0.7';
+                
+                setTimeout(() => {
+                    tableContainer.style.opacity = '1';
+                    alert(`📖 Loading page ${this.textContent} of donations...`);
+                }, 300);
+            });
+        });
+
+        // Update Stats Function
+        function updateStats() {
+            const totalDonations = document.querySelector('.stat-number:nth-child(1)');
+            const current = parseInt(totalDonations.textContent);
+            totalDonations.textContent = current - 1;
+            
+            const totalItems = document.querySelector('.stat-number:nth-child(3)');
+            const items = parseInt(totalItems.textContent);
+            totalItems.textContent = items - 25; // Approximate items per donation
+            
+            // Add animation
+            totalDonations.style.color = '#ff6b6b';
+            totalItems.style.color = '#ff6b6b';
+            
+            setTimeout(() => {
+                totalDonations.style.color = '#ffdd59';
+                totalItems.style.color = '#ffdd59';
+            }, 1000);
+        }
+
+        // Search Functionality
+        const searchInput = document.querySelector('.table-search input');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('.bold-table tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if(text.includes(searchTerm)) {
+                    row.style.display = '';
+                    row.style.background = 'linear-gradient(90deg, rgba(255, 107, 107, 0.2) 0%, rgba(255, 142, 83, 0.2) 100%)';
+                    setTimeout(() => row.style.background = '', 1000);
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Auto-update stats animation
+        setInterval(() => {
+            const statItems = document.querySelectorAll('.stat-item');
+            statItems.forEach(item => {
+                if(Math.random() > 0.7) {
+                    item.classList.add('pulse');
+                    setTimeout(() => item.classList.remove('pulse'), 2000);
+                }
+            });
+        }, 3000);
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + F to focus search
+            if((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                e.preventDefault();
+                searchInput.focus();
+                searchInput.select();
+            }
+            
+            // Esc to clear search
+            if(e.key === 'Escape' && searchInput.value) {
+                searchInput.value = '';
+                const rows = document.querySelectorAll('.bold-table tbody tr');
+                rows.forEach(row => row.style.display = '');
+            }
+            
+            // Ctrl/Cmd + E to export
+            if((e.ctrlKey || e.metaKey) && e.key === 'e') {
+                e.preventDefault();
+                document.getElementById('exportBtn').click();
+            }
+        });
+
+        // Add sample donation button (hidden feature)
+        const addSampleBtn = document.createElement('button');
+        addSampleBtn.innerHTML = '➕ ADD SAMPLE';
+        addSampleBtn.style.cssText = `
+            position: fixed; bottom: 20px; right: 20px; 
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%); 
+            color: white; border: 3px solid white; padding: 15px 25px; 
+            border-radius: 15px; font-weight: 800; cursor: pointer; 
+            z-index: 1000; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        `;
+        addSampleBtn.onclick = function() {
+            alert('✨ Adding sample donation record...');
+            // In real app, this would add a new row
+        };
+        document.body.appendChild(addSampleBtn);
+    </script>
+</body>
+</html>

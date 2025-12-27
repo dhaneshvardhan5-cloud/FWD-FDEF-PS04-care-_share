@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareShare - Emergency Donation Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #4CAF50;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: #4CAF50;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .user-role {
+            background-color: #4CAF50;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: #3d8b40;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Main Content */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        /* User Role Selector */
+        .user-selector {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+        
+        .user-selector h3 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .role-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .role-option:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .role-option.active {
+            border-color: #4CAF50;
+            background-color: rgba(76, 175, 80, 0.05);
+        }
+        
+        .role-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .admin .role-icon { background-color: #e74c3c; }
+        .donor .role-icon { background-color: #3498db; }
+        .recipient .role-icon { background-color: #2ecc71; }
+        .logistics .role-icon { background-color: #f39c12; }
+        
+        .role-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .role-info p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        /* Role Dashboard */
+        .role-dashboard {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .dashboard-header h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .stat-card h4 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card p {
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .dashboard-content {
+            margin-top: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .action-btn {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .action-btn:hover {
+            background-color: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        th {
+            background-color: #f1f5f9;
+            padding: 15px;
+            text-align: left;
+            color: #2c3e50;
+            font-weight: 600;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        tr:hover {
+            background-color: #f8fafc;
+        }
+        
+        .status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status.pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status.in-progress {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status.delivered {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status.urgent {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #4CAF50;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: #4CAF50;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #3a506b;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-hands-helping"></i>
+                <h1>Care<span>Share</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="fas fa-hands"></i> Donations</a></li>
+                    <li><a href="#"><i class="fas fa-calendar-alt"></i> Drives</a></li>
+                    <li><a href="#"><i class="fas fa-map-marked-alt"></i> Logistics</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+            <div class="user-role" id="currentRole">Admin</div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Connecting Compassion with Need</h2>
+            <p>A platform to donate essential items during emergencies. Join our mission to provide food, clothing, and supplies to those affected by natural disasters and crises.</p>
+            <a href="#" class="cta-button">Start Donating Now</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="dashboard">
+            <!-- User Role Selector -->
+            <div class="user-selector">
+                <h3>Select Your Role</h3>
+                <div class="role-option admin active" data-role="admin">
+                    <div class="role-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="role-info">
+                        <h4>Admin</h4>
+                        <p>Oversee platform operations and ensure transparency</p>
+                    </div>
+                </div>
+                <div class="role-option donor" data-role="donor">
+                    <div class="role-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="role-info">
+                        <h4>Donor</h4>
+                        <p>List items for donation and track your contributions</p>
+                    </div>
+                </div>
+                <div class="role-option recipient" data-role="recipient">
+                    <div class="role-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <div class="role-info">
+                        <h4>Recipient</h4>
+                        <p>Request necessary items and track delivery</p>
+                    </div>
+                </div>
+                <div class="role-option logistics" data-role="logistics">
+                    <div class="role-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="role-info">
+                        <h4>Logistics Coordinator</h4>
+                        <p>Organize transportation and manage inventory</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Role Dashboard -->
+            <div class="role-dashboard">
+                <!-- Admin Dashboard (Default) -->
+                <div class="dashboard-content admin-dashboard active-dashboard">
+                    <div class="dashboard-header">
+                        <h3><i class="fas fa-user-shield"></i> Admin Dashboard</h3>
+                        <div class="date-display">December 17, 2025</div>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-card">
+                            <h4>1,247</h4>
+                            <p>Total Donations</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>58</h4>
+                            <p>Active Drives</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>892</h4>
+                            <p>Beneficiaries Helped</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>96%</h4>
+                            <p>Transparency Score</p>
+                        </div>
+                    </div>
+                    
+                    <h4 class="section-title">Platform Management</h4>
+                    <div class="action-buttons">
+                        <button class="action-btn"><i class="fas fa-plus-circle"></i> Create New Drive</button>
+                        <button class="action-btn"><i class="fas fa-users-cog"></i> Manage Users</button>
+                        <button class="action-btn"><i class="fas fa-chart-bar"></i> View Reports</button>
+                        <button class="action-btn"><i class="fas fa-check-double"></i> Verify Donations</button>
+                    </div>
+                    
+                    <h4 class="section-title">Recent Activity</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Drive Name</th>
+                                    <th>Location</th>
+                                    <th>Donations</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Flood Relief - Midwest</td>
+                                    <td>Springfield, IL</td>
+                                    <td>247 items</td>
+                                    <td><span class="status urgent">Urgent</span></td>
+                                    <td><button class="action-btn small">Manage</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Winter Clothing Drive</td>
+                                    <td>Chicago, IL</td>
+                                    <td>589 items</td>
+                                    <td><span class="status in-progress">Active</span></td>
+                                    <td><button class="action-btn small">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Emergency Food Supply</td>
+                                    <td>Detroit, MI</td>
+                                    <td>412 items</td>
+                                    <td><span class="status pending">Planning</span></td>
+                                    <td><button class="action-btn small">Review</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Donor Dashboard -->
+                <div class="dashboard-content donor-dashboard">
+                    <div class="dashboard-header">
+                        <h3><i class="fas fa-hand-holding-heart"></i> Donor Dashboard</h3>
+                        <div class="date-display">December 17, 2025</div>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-card">
+                            <h4>24</h4>
+                            <p>Your Donations</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>12</h4>
+                            <p>Items Delivered</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>5</h4>
+                            <p>Active Drives</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>4.8</h4>
+                            <p>Your Rating</p>
+                        </div>
+                    </div>
+                    
+                    <h4 class="section-title">Quick Actions</h4>
+                    <div class="action-buttons">
+                        <button class="action-btn"><i class="fas fa-gift"></i> Donate Items</button>
+                        <button class="action-btn"><i class="fas fa-history"></i> Track Donations</button>
+                        <button class="action-btn"><i class="fas fa-calendar-check"></i> Join a Drive</button>
+                        <button class="action-btn"><i class="fas fa-star"></i> View Impact</button>
+                    </div>
+                    
+                    <h4 class="section-title">Your Recent Donations</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Drive</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Winter Coats (5)</td>
+                                    <td>Winter Clothing Drive</td>
+                                    <td>12-15-2025</td>
+                                    <td><span class="status delivered">Delivered</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Canned Food (20)</td>
+                                    <td>Emergency Food Supply</td>
+                                    <td>12-10-2025</td>
+                                    <td><span class="status in-progress">In Transit</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Blankets (8)</td>
+                                    <td>Flood Relief - Midwest</td>
+                                    <td>12-05-2025</td>
+                                    <td><span class="status pending">Awaiting Pickup</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Recipient Dashboard -->
+                <div class="dashboard-content recipient-dashboard">
+                    <div class="dashboard-header">
+                        <h3><i class="fas fa-hands"></i> Recipient Dashboard</h3>
+                        <div class="date-display">December 17, 2025</div>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-card">
+                            <h4>7</h4>
+                            <p>Requests Made</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>5</h4>
+                            <p>Items Received</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>2</h4>
+                            <p>Pending Requests</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>4.9</h4>
+                            <p>Satisfaction Score</p>
+                        </div>
+                    </div>
+                    
+                    <h4 class="section-title">Request Essentials</h4>
+                    <div class="action-buttons">
+                        <button class="action-btn"><i class="fas fa-plus-circle"></i> Request Items</button>
+                        <button class="action-btn"><i class="fas fa-truck"></i> Track Delivery</button>
+                        <button class="action-btn"><i class="fas fa-comment-medical"></i> Provide Feedback</button>
+                        <button class="action-btn"><i class="fas fa-calendar-alt"></i> View Available Drives</button>
+                    </div>
+                    
+                    <h4 class="section-title">Your Requests</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Items Requested</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Estimated Delivery</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Winter Clothing Set</td>
+                                    <td>12-14-2025</td>
+                                    <td><span class="status in-progress">Processing</span></td>
+                                    <td>12-20-2025</td>
+                                </tr>
+                                <tr>
+                                    <td>Food Package (2 weeks)</td>
+                                    <td>12-08-2025</td>
+                                    <td><span class="status delivered">Delivered</span></td>
+                                    <td>12-12-2025</td>
+                                </tr>
+                                <tr>
+                                    <td>Emergency Medical Kit</td>
+                                    <td>12-01-2025</td>
+                                    <td><span class="status pending">Awaiting Approval</span></td>
+                                    <td>TBD</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Logistics Coordinator Dashboard -->
+                <div class="dashboard-content logistics-dashboard">
+                    <div class="dashboard-header">
+                        <h3><i class="fas fa-truck"></i> Logistics Dashboard</h3>
+                        <div class="date-display">December 17, 2025</div>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-card">
+                            <h4>42</h4>
+                            <p>Active Deliveries</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>1,248</h4>
+                            <p>Items in Inventory</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>18</h4>
+                            <p>Vehicles Active</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>98%</h4>
+                            <p>On-time Delivery</p>
+                        </div>
+                    </div>
+                    
+                    <h4 class="section-title">Logistics Management</h4>
+                    <div class="action-buttons">
+                        <button class="action-btn"><i class="fas fa-route"></i> Plan Route</button>
+                        <button class="action-btn"><i class="fas fa-boxes"></i> Manage Inventory</button>
+                        <button class="action-btn"><i class="fas fa-clipboard-check"></i> Update Status</button>
+                        <button class="action-btn"><i class="fas fa-exclamation-triangle"></i> Report Issues</button>
+                    </div>
+                    
+                    <h4 class="section-title">Today's Deliveries</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Delivery ID</th>
+                                    <th>Destination</th>
+                                    <th>Items</th>
+                                    <th>Driver</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#DLV-4258</td>
+                                    <td>Springfield, IL</td>
+                                    <td>Food & Clothing</td>
+                                    <td>Michael R.</td>
+                                    <td><span class="status in-progress">In Transit</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#DLV-4257</td>
+                                    <td>Chicago, IL</td>
+                                    <td>Winter Supplies</td>
+                                    <td>Sarah L.</td>
+                                    <td><span class="status pending">Awaiting Departure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#DLV-4256</td>
+                                    <td>Detroit, MI</td>
+                                    <td>Medical Kits</td>
+                                    <td>James K.</td>
+                                    <td><span class="status delivered">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>CareShare</h4>
+                    <p>Connecting donors with those in need during emergencies. Our mission is to improve living conditions through organized donation drives and transparent operations.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Current Drives</a></li>
+                        <li><a href="#">Become a Donor</a></li>
+                        <li><a href="#">Request Assistance</a></li>
+                        <li><a href="#">Volunteer Opportunities</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Charity Ave, Chicago, IL</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-HELP</li>
+                        <li><i class="fas fa-envelope"></i> info@careshare.org</li>
+                        <li><i class="fas fa-globe"></i> www.careshare.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 CareShare - Emergency Donation Platform. All rights reserved. | FEDF-PS04: Donating necessary items to people in need</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Role switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const roleOptions = document.querySelectorAll('.role-option');
+            const dashboards = document.querySelectorAll('.dashboard-content');
+            const currentRoleElement = document.getElementById('currentRole');
+            
+            roleOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all roles
+                    roleOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked role
+                    this.classList.add('active');
+                    
+                    // Get the selected role
+                    const selectedRole = this.getAttribute('data-role');
+                    
+                    // Update current role display
+                    currentRoleElement.textContent = selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1);
+                    
+                    // Hide all dashboards
+                    dashboards.forEach(dashboard => {
+                        dashboard.classList.remove('active-dashboard');
+                    });
+                    
+                    // Show the selected dashboard
+                    document.querySelector(`.${selectedRole}-dashboard`).classList.add('active-dashboard');
+                });
+            });
+            
+            // Action button functionality
+            const actionButtons = document.querySelectorAll('.action-btn');
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const buttonText = this.textContent;
+                    alert(`Action triggered: ${buttonText}`);
+                });
+            });
+            
+            // Simulate real-time updates for statistics
+            function updateStats() {
+                const statNumbers = document.querySelectorAll('.stat-card h4');
+                statNumbers.forEach(stat => {
+                    if (!stat.hasAttribute('data-original')) {
+                        stat.setAttribute('data-original', stat.textContent);
+                    }
+                    
+                    // Randomly update some stats to simulate live data
+                    if (Math.random() > 0.7) {
+                        const original = parseInt(stat.getAttribute('data-original'));
+                        const fluctuation = Math.floor(Math.random() * 10) - 3;
+                        const newValue = Math.max(0, original + fluctuation);
+                        stat.textContent = newValue;
+                    }
+                });
+            }
+            
+            // Update stats every 10 seconds
+            setInterval(updateStats, 10000);
+        });
+    </script>
+</body>
+</html>

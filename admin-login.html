@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - CareShare</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+        body{background:linear-gradient(135deg,#2c3e50 0%,#4a6491 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+        .login-box{background:white;border-radius:15px;padding:40px;width:100%;max-width:400px;box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+        .logo{text-align:center;margin-bottom:30px;color:#2c3e50;}
+        .logo h1{font-size:1.8rem;margin-bottom:10px;}
+        .logo span{color:#4CAF50;}
+        .logo::before{content:"👤";font-size:3rem;display:block;}
+        .input-group{margin-bottom:20px;}
+        .input-group label{display:block;margin-bottom:8px;font-weight:600;color:#2c3e50;}
+        .input-with-icon{position:relative;}
+        .input-with-icon::before{content:"👤";position:absolute;left:15px;top:50%;transform:translateY(-50%);}
+        .password-input::before{content:"🔒";}
+        .input-with-icon input{width:100%;padding:12px 12px 12px 45px;border:2px solid #ddd;border-radius:8px;font-size:1rem;}
+        .input-with-icon input:focus{outline:none;border-color:#4CAF50;}
+        .login-btn{width:100%;padding:14px;background:#4CAF50;color:white;border:none;border-radius:8px;font-size:1.1rem;font-weight:600;cursor:pointer;margin-top:10px;}
+        .login-btn:hover{background:#3d8b40;}
+        .login-btn::before{content:"→";margin-right:10px;}
+        .alert{display:none;padding:12px;border-radius:8px;margin-bottom:15px;text-align:center;font-weight:600;}
+        .alert.error{background:#ffebee;color:#c62828;}
+        .alert.success{background:#e8f5e9;color:#2e7d32;}
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <div class="logo">
+            <h1>Care<span>Share</span> Admin</h1>
+            <p>Secure Login Panel</p>
+        </div>
+        
+        <div class="alert error" id="errorAlert">Invalid username or password</div>
+        <div class="alert success" id="successAlert">✓ Login successful! Redirecting...</div>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Admin Username</label>
+                <div class="input-with-icon">
+                    <input type="text" id="username" placeholder="Enter admin username" required>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label>Password</label>
+                <div class="input-with-icon password-input">
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+            </div>
+            
+            <button type="submit" class="login-btn">Login to Dashboard</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const errorAlert = document.getElementById('errorAlert');
+            const successAlert = document.getElementById('successAlert');
+            
+            errorAlert.style.display = 'none';
+            successAlert.style.display = 'none';
+            
+            // Demo credentials
+            const validUsers = [
+                {user: 'admin', pass: 'admin123'},
+                {user: 'superadmin', pass: 'secure123'},
+                {user: 'manager', pass: 'manager123'}
+            ];
+            
+            const isValid = validUsers.some(u => u.user === username && u.pass === password);
+            
+            if(isValid){
+                successAlert.style.display = 'block';
+                setTimeout(() => {
+                    window.location.href = 'admin-dashboard.html';
+                }, 1500);
+            } else {
+                errorAlert.style.display = 'block';
+                document.getElementById('password').value = '';
+                this.style.animation = 'shake 0.5s';
+                setTimeout(() => this.style.animation = '', 500);
+            }
+        });
+        
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
